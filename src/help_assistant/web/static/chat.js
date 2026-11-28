@@ -50,15 +50,28 @@ function render(data) {
       text.textContent = m.text;
       item.append(who, text);
       if (m.cited.length) {
+        // Each source as a numbered reference chip that opens the exact passage.
         const from = document.createElement("p");
         from.className = "cited";
-        from.append("From: ");
+        const label = document.createElement("span");
+        label.textContent = "From:";
+        from.append(label);
         m.cited.forEach((c, i) => {
           const link = document.createElement("a");
           link.href = c.url;
-          link.textContent = c.section ? `${c.title}: ${c.section}` : c.title;
-          if (i) from.append(", ");
-          from.append(link);
+          link.className = "chip";
+          const number = document.createElement("span");
+          number.className = "chip-n";
+          number.setAttribute("aria-hidden", "true");
+          number.textContent = String(i + 1);
+          const title = document.createElement("span");
+          title.className = "chip-title";
+          title.textContent = c.title;
+          const name = document.createElement("span");
+          name.append(title);
+          if (c.section) name.append(`: ${c.section}`);
+          link.append(number, name);
+          from.append(" ", link);
         });
         item.append(from);
       }

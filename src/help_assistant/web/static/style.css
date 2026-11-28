@@ -414,12 +414,123 @@ footer {
   color: var(--link);
 }
 
+/* The signature: an answer's sources as numbered reference chips, each
+   opening the exact passage on its help page, where that passage is marked. */
+#messages li .cited {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s3);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  white-space: normal;
+}
+.chip {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  max-width: 100%;
+  padding: var(--s1) var(--s3) var(--s1) var(--s1);
+  border: 1px solid var(--citron-line);
+  border-radius: var(--r-chip);
+  background: var(--citron-soft);
+  color: var(--ink);
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease);
+}
+.chip:hover {
+  background: var(--citron);
+  color: var(--on-citron);
+}
+.chip-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.25rem;
+  background: var(--citron);
+  color: var(--on-citron);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chip:hover .chip-n {
+  background: var(--on-citron);
+  color: var(--citron);
+}
+.chip-title {
+  font-weight: 500;
+}
+
+/* A help page: read, with the cited passage marked. */
+.back {
+  display: inline-flex;
+  gap: var(--s2);
+  align-items: center;
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.help-page h1 {
+  margin-top: var(--s5);
+}
+.help-page section {
+  scroll-margin-top: var(--s4);
+  margin: var(--s3) calc(-1 * var(--s4));
+  padding: var(--s1) var(--s4) var(--s2);
+  border: 1px solid transparent;
+  border-radius: var(--r-card);
+  transition:
+    background-color 250ms var(--ease),
+    border-color 250ms var(--ease);
+}
+.help-page section:target {
+  border-color: var(--citron-line);
+  background: var(--citron-soft);
+}
+.help-page h2 {
+  margin: var(--s4) 0 var(--s2);
+}
+.help-page .text {
+  max-width: 65ch;
+  white-space: pre-wrap;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  margin: var(--s3) 0 var(--s4);
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: var(--s2) var(--s3);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  border-bottom-color: var(--line-strong);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+th:first-child,
+td:first-child {
+  padding-inline-start: 0;
+}
+
 /* Until each page is restyled: the earlier rules, on the new tokens. */
 .hint, .status, small { color: var(--muted); }
 ol { list-style: none; padding: 0; }
 .transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; border: 1px solid var(--line); white-space: pre-wrap; }
 .transcript .customer { background: var(--citron-soft); }
-.cited { font-size: .9rem; color: var(--muted); }
 form { display: grid; gap: .5rem; }
 form p button + button { margin-left: .5rem; background: var(--ground); color: var(--primary); border: 1px solid var(--primary); }
 .waiting { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem 1rem; margin: 1rem 0; }
@@ -427,9 +538,6 @@ form p button + button { margin-left: .5rem; background: var(--ground); color: v
 .waiting h2 { font-size: 1rem; margin-top: .5rem; }
 .badge { background: var(--red); color: var(--on-red); border-radius: .3rem; padding: 0 .4rem; font-size: .85rem; }
 .error { color: var(--red); }
-table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
-th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); }
-.help-page .text { white-space: pre-wrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 @media (prefers-reduced-motion: reduce) {

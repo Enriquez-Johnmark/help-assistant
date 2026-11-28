@@ -1,18 +1,21 @@
 {% extends "base.html" %}
+{% from "icons.html" import icon %}
 {% block title %}{{ title }}{% endblock %}
 {% block main %}
 <article class="help-page">
-  <p><a href="/">← Back to the chat</a></p>
+  <p><a class="back" href="/">{{ icon("arrow-left") }}Back to the chat</a></p>
   <h1>{{ title }}</h1>
   {% for section in sections %}
   <section id="{{ section.anchor }}">
     <h2>{{ section.heading }}</h2>
     {% for block in section.blocks %}
     {% if block.kind == "table" %}
+    <div class="table-scroll">
     <table>
       <tr>{% for cell in block.head %}<th>{{ cell }}</th>{% endfor %}</tr>
       {% for row in block.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
     </table>
+    </div>
     {% else %}
     <p class="text">{{ block.text }}</p>
     {% endif %}
