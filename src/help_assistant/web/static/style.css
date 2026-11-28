@@ -1,35 +1,268 @@
-:root { --ink: #1d2433; --muted: #5b6475; --line: #d9dee8; --brand: #0f6e5a; --soft: #eef6f3; --warn: #a33b1d; }
-* { box-sizing: border-box; }
-body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: var(--ink); background: #fafbfc; }
+/* Halimbawa Money Help: the passbook and the service counter.
+   One family (Lexend), a deep indigo shell, white ground, citron for highlights
+   and the customer's own words, red only for money. Tokens first; docs/design.md
+   says what each is for. */
+
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/lexend-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Lexend";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/lexend-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+  color-scheme: light dark;
+  --font: "Lexend", ui-sans-serif, system-ui, sans-serif;
+
+  /* The shell: the indigo header. */
+  --shell: oklch(0.32 0.11 280);
+  --shell-ink: oklch(0.98 0.01 280);
+  --shell-muted: oklch(0.86 0.05 280);
+  --shell-hover: oklch(0.39 0.12 280);
+
+  /* The page. */
+  --ground: oklch(1 0 0);
+  --raised: oklch(0.975 0.008 280);
+  --ink: oklch(0.25 0.035 280);
+  --muted: oklch(0.48 0.035 280);
+  --line: oklch(0.91 0.016 280);
+  --line-strong: oklch(0.78 0.03 280);
+
+  /* Action, focus and a person's words. */
+  --primary: oklch(0.42 0.15 280);
+  --primary-hover: oklch(0.36 0.14 280);
+  --on-primary: oklch(0.99 0.005 280);
+  --link: oklch(0.44 0.16 280);
+  --focus: oklch(0.5 0.17 280);
+  --person: oklch(0.955 0.025 280);
+
+  /* Citron: highlights, references and the customer's own bubbles. */
+  --citron: oklch(0.9 0.14 110);
+  --citron-soft: oklch(0.97 0.045 110);
+  --citron-line: oklch(0.83 0.11 110);
+  --on-citron: oklch(0.27 0.05 110);
+
+  /* Red is for money only. */
+  --money: oklch(0.52 0.19 25);
+  --money-soft: oklch(0.965 0.022 25);
+  --on-money: oklch(0.99 0.005 25);
+
+  /* Type: a fixed 1.2 scale. */
+  --text-sm: 0.833rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.44rem;
+  --text-2xl: 1.728rem;
+
+  /* Space: a 4px base. */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  /* Shape: controls 8px, chips 6px, cards 12px, chat bubbles 16px. */
+  --r-control: 0.5rem;
+  --r-chip: 0.375rem;
+  --r-card: 0.75rem;
+  --r-bubble: 1rem;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --shell: oklch(0.27 0.09 280);
+    --shell-ink: oklch(0.97 0.01 280);
+    --shell-muted: oklch(0.83 0.05 280);
+    --shell-hover: oklch(0.33 0.1 280);
+    --ground: oklch(0.185 0.02 280);
+    --raised: oklch(0.225 0.025 280);
+    --ink: oklch(0.94 0.012 280);
+    --muted: oklch(0.76 0.03 280);
+    --line: oklch(0.32 0.03 280);
+    --line-strong: oklch(0.46 0.04 280);
+    --primary: oklch(0.76 0.11 280);
+    --primary-hover: oklch(0.82 0.09 280);
+    --on-primary: oklch(0.2 0.05 280);
+    --link: oklch(0.82 0.1 280);
+    --focus: oklch(0.82 0.12 280);
+    --person: oklch(0.26 0.045 280);
+    --citron-soft: oklch(0.28 0.045 110);
+    --citron-line: oklch(0.5 0.09 110);
+    --money: oklch(0.74 0.15 25);
+    --money-soft: oklch(0.26 0.055 25);
+    --on-money: oklch(0.18 0.03 25);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--ground);
+  caret-color: var(--primary);
+  -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--citron);
+  color: var(--on-citron);
+}
+h1,
+h2 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--text-2xl);
+  margin: 0 0 var(--s3);
+}
+h2 {
+  font-size: var(--text-lg);
+  margin: var(--s6) 0 var(--s3);
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: var(--link);
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+table,
+time,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Controls. */
+textarea,
+input {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: var(--ground);
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  transition: border-color 150ms var(--ease);
+}
+textarea {
+  resize: vertical;
+}
+textarea:hover,
+input:hover {
+  border-color: var(--muted);
+}
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--focus);
+}
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+button {
+  font: inherit;
+  font-weight: 500;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: var(--primary);
+  color: var(--on-primary);
+  cursor: pointer;
+  transition:
+    background-color 150ms var(--ease),
+    border-color 150ms var(--ease);
+}
+button:hover {
+  background: var(--primary-hover);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+button.link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+}
+button.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Until each page is restyled: the earlier rules, on the new tokens. */
 header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  padding: .75rem 1rem; background: var(--brand); color: #fff; }
-header a { color: #fff; margin-left: 1rem; }
+  padding: .75rem 1rem; background: var(--shell); color: var(--shell-ink); }
+header a { color: var(--shell-ink); margin-left: 1rem; }
 main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
-main a { color: var(--brand); text-underline-offset: .15em; }
 footer { max-width: 46rem; margin: 2rem auto; padding: 1rem; color: var(--muted); font-size: .9rem;
   border-top: 1px solid var(--line); }
-h1 { font-size: 1.75rem; line-height: 1.2; }
-h2 { font-size: 1.125rem; margin-top: 1.75rem; }
 .hint, .status, small { color: var(--muted); }
 ol { list-style: none; padding: 0; }
-#messages li, .transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; background: #fff;
+#messages li, .transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; background: var(--ground);
   border: 1px solid var(--line); white-space: pre-wrap; }
 #messages li p { margin: .2rem 0 0; }
-#messages .customer, .transcript .customer { background: var(--soft); margin-left: 3rem; }
-#messages .agent, .transcript .agent { border-color: var(--brand); }
+#messages .customer, .transcript .customer { background: var(--citron-soft); margin-left: 3rem; }
+#messages .agent, .transcript .agent { border-color: var(--primary); }
 .cited { font-size: .9rem; color: var(--muted); }
 form { display: grid; gap: .5rem; }
-textarea, input { width: 100%; font: inherit; padding: .5rem; border: 1px solid var(--line); border-radius: .4rem; }
-button { font: inherit; padding: .5rem 1rem; border: 0; border-radius: .4rem; background: var(--brand); color: #fff; cursor: pointer; }
-button:disabled { opacity: .6; }
-button.link { background: none; color: var(--brand); padding: 0; text-decoration: underline; }
-form p button + button { margin-left: .5rem; background: #fff; color: var(--brand); border: 1px solid var(--brand); }
-.waiting { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem 1rem; margin: 1rem 0; background: #fff; }
-.waiting.money { border-color: var(--warn); }
+form p button + button { margin-left: .5rem; background: var(--ground); color: var(--primary); border: 1px solid var(--primary); }
+.waiting { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem 1rem; margin: 1rem 0; }
+.waiting.money { border-color: var(--money); }
 .waiting h2 { font-size: 1rem; margin-top: .5rem; }
-.badge { background: var(--warn); color: #fff; border-radius: .3rem; padding: 0 .4rem; font-size: .85rem; }
-.error { color: var(--warn); }
+.badge { background: var(--money); color: var(--on-money); border-radius: .3rem; padding: 0 .4rem; font-size: .85rem; }
+.error { color: var(--money); }
 table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
 th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); }
 .help-page .text { white-space: pre-wrap; }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
