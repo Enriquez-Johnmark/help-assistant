@@ -465,6 +465,51 @@ footer {
   font-weight: 500;
 }
 
+/* The hand-off: a ticket, its stub in citron with the chat's number, the
+   same number staff see, cut where a ticket tears. */
+.handoff.ticket {
+  --stub: 7.5rem;
+  --notch: 0.5rem;
+  display: grid;
+  grid-template-columns: var(--stub) 1fr;
+  margin: var(--s2) 0 var(--s4);
+  border-radius: var(--r-card);
+  background: var(--person);
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticket-stub {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  gap: 0 var(--s2);
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  background: var(--citron);
+  color: var(--on-citron);
+  font-size: var(--text-sm);
+}
+.ticket-stub .icon {
+  align-self: center;
+}
+.ticket-stub strong {
+  grid-column: 1 / -1;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.handoff.ticket .status {
+  align-self: center;
+  margin: 0;
+  padding: var(--s3) var(--s4) var(--s3) var(--s5);
+  color: var(--ink);
+  font-size: var(--text-base);
+}
+
 /* A help page: read, with the cited passage marked. */
 .back {
   display: inline-flex;

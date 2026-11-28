@@ -6,7 +6,10 @@
   <h1>Ask us anything</h1>
   <p class="hint">{{ icon("shield-check") }}<span>Answers come from our help pages, in English, Tagalog or Taglish. Never type your PIN, OTP, password or card number.</span></p>
   <ol id="messages" aria-live="polite"></ol>
-  <p id="status" class="status"></p>
+  <div id="handoff" class="handoff">
+    <p id="ticket" class="ticket-stub" hidden>{{ icon("ticket") }}<span>Ticket</span> <strong id="ticket-number" class="num"></strong></p>
+    <p id="status" class="status"></p>
+  </div>
   <form id="ask" class="composer">
     <label for="text" class="visually-hidden">Your question</label>
     <textarea id="text" rows="2" maxlength="2000" placeholder="Type your question…" required></textarea>

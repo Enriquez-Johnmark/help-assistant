@@ -5,6 +5,8 @@ const list = document.getElementById("messages");
 const statusLine = document.getElementById("status");
 const form = document.getElementById("ask");
 const box = document.getElementById("text");
+const handoff = document.getElementById("handoff");
+const ticket = document.getElementById("ticket");
 const STATUS = {
   waiting: "We've passed your chat to a person. They'll reply here.",
   with_agent: "You're chatting with a person from our support team.",
@@ -80,6 +82,11 @@ function render(data) {
   );
   statusLine.textContent = STATUS[data.status] || "";
   statusLine.classList.remove("error");
+  // Handed to a person: a ticket with the chat's number, the one staff see.
+  const handed = data.status === "waiting" || data.status === "with_agent";
+  handoff.classList.toggle("ticket", handed);
+  ticket.hidden = !handed;
+  document.getElementById("ticket-number").textContent = handed ? conversation.slice(0, 8) : "";
   form.hidden = data.status === "closed";
   list.lastElementChild?.scrollIntoView({ block: "end" });
 }
