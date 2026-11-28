@@ -66,6 +66,7 @@ function render(data) {
     }),
   );
   statusLine.textContent = STATUS[data.status] || "";
+  statusLine.classList.remove("error");
   form.hidden = data.status === "closed";
   list.lastElementChild?.scrollIntoView({ block: "end" });
 }
@@ -87,13 +88,17 @@ form.addEventListener("submit", async (event) => {
   if (!text) return;
   form.querySelector("button").disabled = true;
   statusLine.textContent = "…";
+  statusLine.classList.remove("error");
+  list.classList.add("sending");
   try {
     if (!conversation) await start();
     await call("POST", `/api/conversations/${conversation}/messages`, { text });
     box.value = "";
   } catch (error) {
     statusLine.textContent = error.message;
+    statusLine.classList.add("error");
   }
+  list.classList.remove("sending");
   form.querySelector("button").disabled = false;
   await refresh();
 });

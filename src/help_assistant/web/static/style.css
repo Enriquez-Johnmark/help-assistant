@@ -1,6 +1,6 @@
 /* Halimbawa Money Help: the passbook and the service counter.
    One family (Lexend), a deep indigo shell, white ground, citron for highlights
-   and the customer's own words, red only for money. Tokens first; docs/design.md
+   and the customer's own words, red only for money and errors. Tokens first; docs/design.md
    says what each is for. */
 
 @font-face {
@@ -54,10 +54,10 @@
   --citron-line: oklch(0.83 0.11 110);
   --on-citron: oklch(0.27 0.05 110);
 
-  /* Red is for money only. */
-  --money: oklch(0.52 0.19 25);
-  --money-soft: oklch(0.965 0.022 25);
-  --on-money: oklch(0.99 0.005 25);
+  /* Red: money warnings and errors, nothing else. */
+  --red: oklch(0.52 0.19 25);
+  --red-soft: oklch(0.965 0.022 25);
+  --on-red: oklch(0.99 0.005 25);
 
   /* Type: a fixed 1.2 scale. */
   --text-sm: 0.833rem;
@@ -104,9 +104,9 @@
     --person: oklch(0.26 0.045 280);
     --citron-soft: oklch(0.28 0.045 110);
     --citron-line: oklch(0.5 0.09 110);
-    --money: oklch(0.74 0.15 25);
-    --money-soft: oklch(0.26 0.055 25);
-    --on-money: oklch(0.18 0.03 25);
+    --red: oklch(0.74 0.15 25);
+    --red-soft: oklch(0.26 0.055 25);
+    --on-red: oklch(0.18 0.03 25);
   }
 }
 
@@ -306,22 +306,127 @@ footer {
   font-size: var(--text-sm);
 }
 
+/* Icons: Lucide, drawn at the text's size. */
+.icon {
+  flex: none;
+  width: 1.125em;
+  height: 1.125em;
+  vertical-align: -0.2em;
+}
+
+/* The customer's chat. */
+.chat .hint {
+  display: flex;
+  gap: var(--s2);
+  align-items: flex-start;
+  margin: 0 0 var(--s5);
+  color: var(--muted);
+}
+.chat .hint .icon {
+  margin-top: 0.2em;
+  color: var(--primary);
+}
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+#messages li {
+  max-width: min(36rem, 88%);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-bubble);
+  border-end-start-radius: var(--s1);
+  background: var(--ground);
+}
+#messages li b {
+  display: block;
+  margin-bottom: var(--s1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+#messages li p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+#messages .customer {
+  align-self: flex-end;
+  border-color: var(--citron-line);
+  border-radius: var(--r-bubble);
+  border-end-end-radius: var(--s1);
+  background: var(--citron-soft);
+}
+#messages .agent {
+  border-color: transparent;
+  background: var(--person);
+}
+#messages .agent b {
+  color: var(--primary);
+}
+/* While a question is on its way: a placeholder where the reply will be. */
+#messages.sending::after {
+  content: "";
+  width: min(20rem, 70%);
+  height: 3.5rem;
+  border-radius: var(--r-bubble);
+  border-end-start-radius: var(--s1);
+  background: linear-gradient(90deg, var(--raised) 30%, var(--line) 50%, var(--raised) 70%) 0 0 / 300% 100%;
+  animation: waiting 1.4s linear infinite;
+}
+@keyframes waiting {
+  to {
+    background-position: -150% 0;
+  }
+}
+.status {
+  min-height: 1.55em;
+  margin: 0 0 var(--s3);
+  font-size: var(--text-sm);
+}
+.status.error {
+  color: var(--red);
+}
+.composer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--s2);
+}
+.composer textarea {
+  min-height: 2.75rem;
+  max-height: 12rem;
+}
+.restart {
+  margin: var(--s3) 0 0;
+}
+.restart button {
+  display: inline-flex;
+  gap: var(--s2);
+  align-items: center;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.restart button:hover {
+  color: var(--link);
+}
+
 /* Until each page is restyled: the earlier rules, on the new tokens. */
 .hint, .status, small { color: var(--muted); }
 ol { list-style: none; padding: 0; }
-#messages li, .transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; background: var(--ground);
-  border: 1px solid var(--line); white-space: pre-wrap; }
-#messages li p { margin: .2rem 0 0; }
-#messages .customer, .transcript .customer { background: var(--citron-soft); margin-left: 3rem; }
-#messages .agent, .transcript .agent { border-color: var(--primary); }
+.transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; border: 1px solid var(--line); white-space: pre-wrap; }
+.transcript .customer { background: var(--citron-soft); }
 .cited { font-size: .9rem; color: var(--muted); }
 form { display: grid; gap: .5rem; }
 form p button + button { margin-left: .5rem; background: var(--ground); color: var(--primary); border: 1px solid var(--primary); }
 .waiting { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem 1rem; margin: 1rem 0; }
-.waiting.money { border-color: var(--money); }
+.waiting.money { border-color: var(--red); }
 .waiting h2 { font-size: 1rem; margin-top: .5rem; }
-.badge { background: var(--money); color: var(--on-money); border-radius: .3rem; padding: 0 .4rem; font-size: .85rem; }
-.error { color: var(--money); }
+.badge { background: var(--red); color: var(--on-red); border-radius: .3rem; padding: 0 .4rem; font-size: .85rem; }
+.error { color: var(--red); }
 table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; }
 th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid var(--line); }
 .help-page .text { white-space: pre-wrap; }
