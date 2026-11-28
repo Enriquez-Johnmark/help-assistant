@@ -5,7 +5,7 @@
 {% block main %}
 <p><a class="back" href="/agent">{{ icon("arrow-left") }}All waiting</a></p>
 <h1>Chat {{ id[:8] }}</h1>
-<p class="meta">Status: <span id="status" class="state">{{ status }}</span></p>
+<p class="meta">Status: <span id="status" class="state">{{ statuses.get(status, status) }}</span></p>
 <div class="conversation">
   <ol class="transcript">
     {% for m in messages %}<li class="{{ m.sender }}"><b>{{ senders.get(m.sender, m.sender) }}</b> <small class="num">{{ m.at|manila }}</small><br>{{ m.text }}</li>{% endfor %}

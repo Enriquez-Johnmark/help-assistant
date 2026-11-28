@@ -191,3 +191,16 @@ def test_e1_staff_pages_use_plain_words_not_codes() -> None:
     # The audit log says what happened in words.
     assert "Handed to a person" in owner
     assert "<td>handoff</td>" not in owner
+
+
+def test_e1_a_conversations_status_is_in_words() -> None:
+    web = client()
+    conversation = web.post("/api/conversations").json()["id"]
+    web.post(f"/api/conversations/{conversation}/messages", json={"text": "Can I talk to a real person?"})
+
+    page = web.get(f"/agent/{conversation}").text
+
+    assert ">Waiting for a person<" in page
+    assert ">waiting<" not in page
+    # The page compares the stored code to notice changes, so it keeps it too.
+    assert 'data-status="waiting"' in page

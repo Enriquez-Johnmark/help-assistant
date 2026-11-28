@@ -90,6 +90,12 @@ def _local(host: str | None) -> bool:
 
 # What staff read for the stored codes.
 SENDERS = {"customer": "Customer", "assistant": "Assistant", "agent": "Agent"}
+STATUSES = {
+    "assistant": "With the assistant",
+    "waiting": "Waiting for a person",
+    "with_agent": "With an agent",
+    "closed": "Closed",
+}
 ACTIONS = {
     "handoff": "Handed to a person",
     "reply": "An agent replied",
@@ -110,6 +116,7 @@ def create_app(service: ChatService) -> FastAPI:
     templates.env.globals["demo_note"] = DEMO_NOTE  # pyright: ignore[reportUnknownMemberType, reportArgumentType]
     templates.env.globals["senders"] = SENDERS  # pyright: ignore[reportUnknownMemberType, reportArgumentType]
     templates.env.globals["actions"] = ACTIONS  # pyright: ignore[reportUnknownMemberType, reportArgumentType]
+    templates.env.globals["statuses"] = STATUSES  # pyright: ignore[reportUnknownMemberType, reportArgumentType]
     templates.env.filters["topic"] = topic_name  # pyright: ignore[reportUnknownMemberType]
     app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
     # One request at a time touches the conversation store: a demo on one computer.
