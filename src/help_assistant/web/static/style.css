@@ -383,6 +383,9 @@ footer {
     background-position: -150% 0;
   }
 }
+#messages:empty {
+  margin: 0;
+}
 .status {
   min-height: 1.55em;
   margin: 0 0 var(--s3);
@@ -786,6 +789,9 @@ td.num {
 .log td.num {
   text-align: left;
   white-space: nowrap;
+}
+.log {
+  min-width: 36rem;
 }
 .summaries {
   display: grid;
