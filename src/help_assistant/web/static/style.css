@@ -38,7 +38,7 @@
   --ink: oklch(0.25 0.035 280);
   --muted: oklch(0.48 0.035 280);
   --line: oklch(0.91 0.016 280);
-  --line-strong: oklch(0.78 0.03 280);
+  --line-strong: oklch(0.64 0.035 280);
 
   /* Action, focus and a person's words. */
   --primary: oklch(0.42 0.15 280);
@@ -94,7 +94,7 @@
     --ink: oklch(0.94 0.012 280);
     --muted: oklch(0.76 0.03 280);
     --line: oklch(0.32 0.03 280);
-    --line-strong: oklch(0.46 0.04 280);
+    --line-strong: oklch(0.56 0.04 280);
     --primary: oklch(0.76 0.11 280);
     --primary-hover: oklch(0.82 0.09 280);
     --on-primary: oklch(0.2 0.05 280);
