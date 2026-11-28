@@ -576,19 +576,220 @@ td:first-child {
   padding-inline-start: 0;
 }
 
-/* Until each page is restyled: the earlier rules, on the new tokens. */
-.hint, .status, small { color: var(--muted); }
-ol { list-style: none; padding: 0; }
-.transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; border: 1px solid var(--line); white-space: pre-wrap; }
-.transcript .customer { background: var(--citron-soft); }
-form { display: grid; gap: .5rem; }
-form p button + button { margin-left: .5rem; background: var(--ground); color: var(--primary); border: 1px solid var(--primary); }
-.waiting { border: 1px solid var(--line); border-radius: .6rem; padding: .5rem 1rem; margin: 1rem 0; }
-.waiting.money { border-color: var(--red); }
-.waiting h2 { font-size: 1rem; margin-top: .5rem; }
-.badge { background: var(--red); color: var(--on-red); border-radius: .3rem; padding: 0 .4rem; font-size: .85rem; }
-.error { color: var(--red); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Shared by the staff pages. */
+.hint,
+.meta {
+  color: var(--muted);
+}
+.hint {
+  margin: 0 0 var(--s5);
+}
+.meta {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.empty {
+  padding: var(--s5);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-card);
+  color: var(--muted);
+  text-align: center;
+}
+.badge {
+  display: inline-block;
+  padding: 0 var(--s2);
+  border-radius: var(--r-chip);
+  background: var(--red);
+  color: var(--on-red);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+.error {
+  color: var(--red);
+}
+.error:empty {
+  display: none;
+}
+button.secondary {
+  border-color: var(--line-strong);
+  background: var(--ground);
+  color: var(--ink);
+}
+button.secondary:hover {
+  border-color: var(--primary);
+  background: var(--raised);
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* The agents' list: who is waiting, money first. Each chat's number matches
+   the ticket its customer sees. */
+.queue {
+  display: grid;
+  gap: var(--s4);
+}
+.waiting {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: var(--s3) var(--s6);
+  padding: var(--s4) var(--s5);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+}
+.waiting.money {
+  border-color: var(--red);
+}
+.waiting h2 {
+  margin: 0 0 var(--s2);
+  font-size: var(--text-lg);
+}
+.waiting h2 a {
+  display: inline-flex;
+  gap: var(--s2);
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.waiting .meta .badge {
+  margin-right: var(--s1);
+}
+.waiting .transcript {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.waiting .transcript li {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s2) 0;
+  white-space: pre-line;
+}
+.waiting .transcript li + li {
+  border-top: 1px solid var(--line);
+}
+.transcript b {
+  font-weight: 600;
+}
+.transcript .assistant b {
+  color: var(--muted);
+}
+.transcript .agent b {
+  color: var(--primary);
+}
+
+/* One conversation: the transcript, and the agent's reply beside it. */
+.state {
+  display: inline-block;
+  padding: 0 var(--s2);
+  border-radius: var(--r-chip);
+  background: var(--person);
+  color: var(--ink);
+  font-weight: 500;
+}
+.conversation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22rem;
+  align-items: start;
+  gap: var(--s6);
+  margin-top: var(--s5);
+}
+.conversation .transcript {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.conversation .transcript li {
+  max-width: min(36rem, 88%);
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-bubble);
+  border-end-start-radius: var(--s1);
+  white-space: pre-wrap;
+}
+.conversation .transcript .customer {
+  border-color: var(--citron-line);
+  background: var(--citron-soft);
+}
+.conversation .transcript .agent {
+  align-self: flex-end;
+  border-color: transparent;
+  border-radius: var(--r-bubble);
+  border-end-end-radius: var(--s1);
+  background: var(--person);
+}
+.conversation .transcript small {
+  margin-left: var(--s1);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.act {
+  position: sticky;
+  top: var(--s4);
+  display: grid;
+  gap: var(--s3);
+}
+.notice {
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-card);
+  background: var(--citron-soft);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+#act {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  background: var(--raised);
+}
+#act label {
+  display: grid;
+  gap: var(--s1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+#act input,
+#act textarea {
+  font-size: var(--text-base);
+  font-weight: 400;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+}
+.actions button[type="submit"] {
+  flex-basis: 100%;
+}
+#act .error {
+  margin: 0;
+}
+
+@media (max-width: 48rem) {
+  .waiting,
+  .conversation {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .waiting .transcript li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .act {
+    position: static;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *,

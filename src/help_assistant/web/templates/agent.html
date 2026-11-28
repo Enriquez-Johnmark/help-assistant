@@ -1,21 +1,26 @@
 {% extends "base.html" %}
+{% from "icons.html" import icon %}
 {% block layout %}wide{% endblock %}
 {% block title %}Agents{% endblock %}
 {% block main %}
 <h1>Waiting for a person</h1>
 <p class="hint">Money issues first, then the longest waiting. Secrets are already hidden.</p>
-{% if not waiting %}<p>No one is waiting.</p>{% endif %}
+{% if not waiting %}<p class="empty">No one is waiting.</p>{% endif %}
+<div class="queue">
 {% for w in waiting %}
 <article class="waiting{% if w.money_involved %} money{% endif %}">
-  <h2><a href="/agent/{{ w.id }}">Chat {{ w.id[:8] }}</a></h2>
-  <p>
-    {% if w.money_involved %}<span class="badge">Money</span>{% endif %}
-    {{ reasons.get(w.reason, w.reason) }} ·
-    {% if w.status == "with_agent" %}with an agent{% else %}waiting{% endif %} since {{ w.waiting_since|manila }}
-  </p>
+  <div class="waiting-head">
+    <h2><a href="/agent/{{ w.id }}">{{ icon("ticket") }}Chat {{ w.id[:8] }}</a></h2>
+    <p class="meta">
+      {% if w.money_involved %}<span class="badge">Money</span>{% endif %}
+      {{ reasons.get(w.reason, w.reason) }} ·
+      {% if w.status == "with_agent" %}with an agent{% else %}waiting{% endif %} since <span class="num">{{ w.waiting_since|manila }}</span>
+    </p>
+  </div>
   <ol class="transcript">
     {% for m in w.messages %}<li class="{{ m.sender }}"><b>{{ senders.get(m.sender, m.sender) }}:</b> {{ m.text }}</li>{% endfor %}
   </ol>
 </article>
 {% endfor %}
+</div>
 {% endblock %}

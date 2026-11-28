@@ -1,23 +1,28 @@
 {% extends "base.html" %}
+{% from "icons.html" import icon %}
 {% block layout %}wide{% endblock %}
 {% block title %}Chat{% endblock %}
 {% block main %}
-<p><a href="/agent">← All waiting</a></p>
+<p><a class="back" href="/agent">{{ icon("arrow-left") }}All waiting</a></p>
 <h1>Chat {{ id[:8] }}</h1>
-<p>Status: <span id="status">{{ status }}</span></p>
-<ol class="transcript">
-  {% for m in messages %}<li class="{{ m.sender }}"><b>{{ senders.get(m.sender, m.sender) }}</b> <small>{{ m.at|manila }}</small><br>{{ m.text }}</li>{% endfor %}
-</ol>
-<p id="new" class="error" hidden>New messages: reload the page to see them.</p>
-<form id="act" data-conversation="{{ id }}" data-count="{{ messages|length }}" data-status="{{ status }}">
-  <label>Your name <input id="by" maxlength="60" required autocomplete="name"></label>
-  <label>Reply <textarea id="reply" rows="3" maxlength="2000"></textarea></label>
-  <p>
-    <button type="submit" data-action="reply">Send reply</button>
-    <button type="button" data-action="hand-back">Hand back to the assistant</button>
-    <button type="button" data-action="close">Close</button>
-  </p>
-  <p id="error" class="error" role="alert"></p>
-</form>
+<p class="meta">Status: <span id="status" class="state">{{ status }}</span></p>
+<div class="conversation">
+  <ol class="transcript">
+    {% for m in messages %}<li class="{{ m.sender }}"><b>{{ senders.get(m.sender, m.sender) }}</b> <small class="num">{{ m.at|manila }}</small><br>{{ m.text }}</li>{% endfor %}
+  </ol>
+  <div class="act">
+    <p id="new" class="notice" hidden>New messages: reload the page to see them.</p>
+    <form id="act" data-conversation="{{ id }}" data-count="{{ messages|length }}" data-status="{{ status }}">
+      <label>Your name <input id="by" maxlength="60" required autocomplete="name"></label>
+      <label>Reply <textarea id="reply" rows="3" maxlength="2000"></textarea></label>
+      <p class="actions">
+        <button type="submit" data-action="reply">Send reply</button>
+        <button type="button" data-action="hand-back" class="secondary">Hand back to the assistant</button>
+        <button type="button" data-action="close" class="secondary">Close</button>
+      </p>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+  </div>
+</div>
 {% endblock %}
 {% block scripts %}<script src="/static/agent.js"></script>{% endblock %}
