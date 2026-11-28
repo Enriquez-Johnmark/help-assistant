@@ -230,13 +230,83 @@ button.link:hover {
   text-decoration-thickness: 2px;
 }
 
+
+/* The shell: an indigo header, the page's column and the demo note. */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.narrow {
+  --page: 42rem;
+}
+.wide {
+  --page: 68rem;
+}
+.shell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2) var(--s5);
+  min-height: 3.5rem;
+  padding: var(--s2) max(var(--s4), calc((100% - var(--page)) / 2));
+  background: var(--shell);
+  color: var(--shell-ink);
+}
+.brand {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.brand span {
+  color: var(--citron);
+}
+.shell nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1);
+  margin-inline: calc(-1 * var(--s3));
+}
+.shell nav a {
+  padding: var(--s2) var(--s3);
+  border-radius: var(--r-control);
+  color: var(--shell-muted);
+  text-decoration: none;
+  transition:
+    background-color 150ms var(--ease),
+    color 150ms var(--ease);
+}
+.shell nav a:hover {
+  background: var(--shell-hover);
+  color: var(--shell-ink);
+}
+.shell nav a[aria-current] {
+  color: var(--shell-ink);
+  text-decoration: underline 2px var(--citron);
+  text-underline-offset: 0.45em;
+}
+.shell :focus-visible {
+  outline-color: var(--citron);
+}
+main {
+  flex: 1;
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--s4));
+  margin-inline: auto;
+  padding: var(--s6) var(--s4) var(--s7);
+}
+footer {
+  width: 100%;
+  max-width: calc(var(--page) + 2 * var(--s4));
+  margin-inline: auto;
+  padding: var(--s4);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
 /* Until each page is restyled: the earlier rules, on the new tokens. */
-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
-  padding: .75rem 1rem; background: var(--shell); color: var(--shell-ink); }
-header a { color: var(--shell-ink); margin-left: 1rem; }
-main { max-width: 46rem; margin: 0 auto; padding: 1rem; }
-footer { max-width: 46rem; margin: 2rem auto; padding: 1rem; color: var(--muted); font-size: .9rem;
-  border-top: 1px solid var(--line); }
 .hint, .status, small { color: var(--muted); }
 ol { list-style: none; padding: 0; }
 #messages li, .transcript li { margin: .5rem 0; padding: .6rem .8rem; border-radius: .6rem; background: var(--ground);
