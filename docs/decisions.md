@@ -24,3 +24,7 @@ Every decision the owner made, dated.
 ## 2026-11-10
 
 - **UI polish with `ui-taste`:** Uizze's `ui-taste` skill (v0.3.0, Apache-2.0) is added, pinned and recorded, without the paid Uizze MCP. Every product gets an audit (look only, with real desktop and phone screenshots), then a polish pass that keeps its current look, one product at a time: Lab Report Assistant, Kompleto, Balanse, Review Triage Agent, Help Assistant, then the portfolio; each product's screenshots, video and portfolio page are remade before the next starts. Every rule that protects an acceptance criterion stays in code, and every test must still pass (owner: "yes to all").
+
+## 2026-11-28
+
+- **Each product gets its own look,** at the owner's request ("all of our projects and products are the same UI, make it different UI, also refine and enhance the UI/UX, not AI slop, use impeccable skills"); method: Impeccable's playbooks (github.com/pbakaus/impeccable, Apache-2.0, commit `2fc5e14`), followed by hand. The Help Assistant's look is the passbook and the service counter: Lexend, self-hosted; a deep indigo header on white; citron for highlights and the customer's own words; red only for money and errors; and, as its one signature move, numbered reference chips that open the cited passage and a numbered ticket when a chat is handed to a person (`docs/design.md`). Pages, copy and behaviour stay; only the look changed, except a conversation's status now reads in words. This replaces the 2026-11-10 rule that polish keeps the current look.
