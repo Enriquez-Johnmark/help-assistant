@@ -56,7 +56,6 @@
 
   /* Red: money warnings and errors, nothing else. */
   --red: oklch(0.52 0.19 25);
-  --red-soft: oklch(0.965 0.022 25);
   --on-red: oklch(0.99 0.005 25);
 
   /* Type: a fixed 1.2 scale. */
@@ -105,7 +104,6 @@
     --citron-soft: oklch(0.28 0.045 110);
     --citron-line: oklch(0.5 0.09 110);
     --red: oklch(0.74 0.15 25);
-    --red-soft: oklch(0.26 0.055 25);
     --on-red: oklch(0.18 0.03 25);
   }
 }
@@ -777,7 +775,37 @@ button.secondary:hover {
   margin: 0;
 }
 
+/* The owner's view: what the help pages are missing, and the audit log. */
+.wide table {
+  font-size: var(--text-sm);
+}
+th.num,
+td.num {
+  text-align: right;
+}
+.log td.num {
+  text-align: left;
+  white-space: nowrap;
+}
+.summaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--s6);
+}
+.summaries h2 {
+  margin-top: var(--s5);
+}
+
+/* A missing page. */
+.error-page {
+  padding-block: var(--s6);
+}
+.error-page h1 {
+  margin-bottom: var(--s4);
+}
+
 @media (max-width: 48rem) {
+  .summaries,
   .waiting,
   .conversation {
     grid-template-columns: minmax(0, 1fr);

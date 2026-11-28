@@ -1,6 +1,9 @@
 {% extends "base.html" %}
+{% from "icons.html" import icon %}
 {% block title %}Not found{% endblock %}
 {% block main %}
-<h1>{{ detail }}</h1>
-<p><a href="/">Back to the chat</a></p>
+<section class="error-page">
+  <h1>{{ detail }}</h1>
+  <p><a class="back" href="/">{{ icon("arrow-left") }}Back to the chat</a></p>
+</section>
 {% endblock %}
