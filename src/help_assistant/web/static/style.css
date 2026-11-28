@@ -115,6 +115,9 @@
 *::after {
   box-sizing: border-box;
 }
+[hidden] {
+  display: none !important;
+}
 body {
   margin: 0;
   font-family: var(--font);
@@ -417,9 +420,10 @@ footer {
 /* The signature: an answer's sources as numbered reference chips, each
    opening the exact passage on its help page, where that passage is marked. */
 #messages li .cited {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  justify-items: start;
+  align-items: baseline;
   gap: var(--s2);
   margin-top: var(--s3);
   color: var(--muted);
@@ -427,6 +431,7 @@ footer {
   white-space: normal;
 }
 .chip {
+  grid-column: 2;
   display: inline-flex;
   align-items: flex-start;
   gap: var(--s2);
